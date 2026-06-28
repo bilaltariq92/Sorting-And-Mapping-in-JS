@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My Playlist Sorter</title>
+        
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+        
+        <style>
+            body {
+                background: lavender;
+            }
+        
+            h1,
+            h3 {
+                color: darkviolet;
+            }
+        
+            .box {
+                background: white;
+                color: darkviolet;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container py-4">
+            <h1 class="mb-1">My Playlist Sorter</h1>
+            <p class="mb-4">Sort and label your music playlist using JavaScript array methods!</p>
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">Song Names</h3>
+                    <button class="btn btn-primary mr-2" onclick="Sortaz()">Sort A-Z</button>
+                    <button class="btn btn-primary mr-2" onclick="Sortza()">Sort Z-A</button>
+                    <div id="resultnames" class="box p-3 mt-3 rounded"></div>
+                </div>
+            </div>
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">Play Counts</h3>
+                    <button class="btn btn-primary mr-2" onclick="Sortleast()">Least Played</button>
+                    <button class="btn btn-primary mr-2" onclick="Sortmost()">Most Played</button>
+                    <div id="resultsong" class="box p-3 mt-3 rounded"></div>
+                </div>
+            </div>
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">Label Every Play Count</h3>
+                    <button class="btn btn-primary mr-2" onclick="Addlabel()">Add Plays Label</button>
+                    <div id="result" class="box p-3 mt-3 rounded"></div>
+                </div>
+            </div>
+        </div>
+        <script>
+            var songs = ["Zoom","Bounce","Glow","Rush","Spark"];
+            var Plays = [320,85,210,50,175];
+            document.getElementById("resultnames").innerHTML = "Songs:" + songs;
+            document.getElementById("resultsong").innerHTML = "Plays:" + Plays;
+            document.getElementById("result").innerHTML = "Press The Above Button";
+            function Sortaz (){
+                songs.sort();
+                document.getElementById("resultnames").innerHTML = "A-Z: " + songs;
+            }
+            function Sortza (){
+                songs.reverse();
+                document.getElementById("resultnames").innerHTML = "Z-A: " + songs;
+            }
+            function Sortleast (){
+                Plays.sort(function (a,b){return a-b;});
+                document.getElementById("resultsong").innerHTML = "Least Played First: " + Plays;
+            }
+            function Sortmost (){
+                Plays.sort(function (a,b){return b-a;});
+                document.getElementById("resultsong").innerHTML = " Most Played First: " + Plays;
+            }
+            function Addlabel (){
+                var 1 = Plays.map(function (c){return c + "Plays";});
+                document.getElementById("result").innerHTML = "Labbeled" + 1;
+            }
+        </script>
+    </body>
+</html>
